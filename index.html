@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lanchonete - Sistema de Pedidos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>🍔 Lanchonete do Campus</h1>
+    <p>Sistema de pedidos</p>
+  </header>
+
+  <main class="container">
+    <section class="card" id="secao-pedido">
+      <h2>Novo pedido</h2>
+
+      <div class="campo">
+        <label for="nome-cliente">Nome do cliente</label>
+        <input type="text" id="nome-cliente" placeholder="Ex.: Maria Silva">
+      </div>
+
+      <div class="linha">
+        <div class="campo">
+          <label for="produto">Escolha o lanche</label>
+          <select id="produto"></select>
+        </div>
+        <div class="campo campo-qtd">
+          <label for="quantidade">Qtd.</label>
+          <input type="number" id="quantidade" value="1" min="1" step="1">
+        </div>
+        <button type="button" id="btn-adicionar" class="btn btn-primario">Adicionar</button>
+      </div>
+
+      <p id="mensagem" class="mensagem" role="alert"></p>
+
+      <h3>Itens colocados no pedido</h3>
+      <table class="tabela">
+        <thead>
+          <tr>
+            <th>Produto</th>
+            <th>Qtd</th>
+            <th>Valor unit.</th>
+            <th>Total</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="itens-pedido">
+          <tr class="vazio"><td colspan="5">Nenhum produto adicionado.</td></tr>
+        </tbody>
+      </table>
+
+      <div class="campo">
+        <span class="rotulo">Forma de pagamento</span>
+        <div class="opcoes-pagamento">
+          <label><input type="radio" name="pagamento" value="Dinheiro" checked> Dinheiro</label>
+          <label><input type="radio" name="pagamento" value="Cartão"> Cartão</label>
+          <label><input type="radio" name="pagamento" value="Pix"> Pix (+5% de desconto)</label>
+        </div>
+      </div>
+
+      <div class="resumo">
+        <p>Subtotal: <strong id="subtotal">R$ 0,00</strong></p>
+        <p>Desconto: <strong id="desconto">R$ 0,00</strong></p>
+        <p class="total">Total: <strong id="total">R$ 0,00</strong></p>
+      </div>
+
+      <div class="acoes">
+        <button type="button" id="btn-cancelar" class="btn btn-secundario">Cancelar pedido</button>
+        <button type="button" id="btn-finalizar" class="btn btn-sucesso">Finalizar pedido</button>
+      </div>
+    </section>
+
+    <!-- C) Controle de vendas -->
+    <section class="card" id="secao-vendas">
+      <h2>Controle de vendas</h2>
+
+      <div class="indicadores">
+        <div class="indicador">
+          <span>Pedidos realizados</span>
+          <strong id="ind-quantidade">0</strong>
+        </div>
+        <div class="indicador">
+          <span>Total arrecadado</span>
+          <strong id="ind-arrecadado">R$ 0,00</strong>
+        </div>
+        <div class="indicador">
+          <span>Total em descontos</span>
+          <strong id="ind-descontos">R$ 0,00</strong>
+        </div>
+        <div class="indicador">
+          <span>Valor médio</span>
+          <strong id="ind-medio">R$ 0,00</strong>
+        </div>
+      </div>
+
+      <h3>Histórico de pedidos</h3>
+      <div class="tabela-rolagem">
+        <table class="tabela">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Cliente</th>
+              <th>Produtos</th>
+              <th>Subtotal</th>
+              <th>Pagamento</th>
+              <th>Desconto</th>
+              <th>Valor final</th>
+            </tr>
+          </thead>
+          <tbody id="historico">
+            <tr class="vazio"><td colspan="7">Nenhum pedido finalizado.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <button type="button" id="btn-limpar-historico" class="btn btn-secundario">Limpar histórico</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
