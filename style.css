@@ -1,0 +1,237 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f7f1e7;
+  color: #2d2a26;
+  line-height: 1.5;
+}
+
+.topo {
+  background: #bb3a2b;
+  color: #fff;
+  text-align: center;
+  padding: 18px 12px;
+}
+
+.topo h1 {
+  font-size: 1.75rem;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 18px auto;
+  padding: 0 16px;
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #eee4d4;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 7px rgba(80, 55, 30, 0.07);
+}
+
+.card h2 {
+  color: #c0392b;
+  margin-bottom: 16px;
+}
+
+.card h3 {
+  margin: 20px 0 8px;
+  font-size: 1.05rem;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+  flex: 1;
+}
+
+.campo label,
+.rotulo {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+input[type="text"],
+input[type="number"],
+select {
+  padding: 9px 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  background: #fffdf9;
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid #f39c12;
+  border-color: #f39c12;
+}
+
+.linha {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.campo-qtd {
+  max-width: 100px;
+}
+
+.linha .btn {
+  margin-bottom: 12px;
+}
+
+.opcoes-pagamento {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: none;
+}
+
+.btn:hover {
+  opacity: 1;
+  filter: brightness(0.96);
+}
+
+.btn-primario {
+  background: #f39c12;
+  color: #fff;
+}
+
+.btn-sucesso {
+  background: #27ae60;
+  color: #fff;
+}
+
+.btn-secundario {
+  background: #e0e0e0;
+  color: #333;
+}
+
+.btn-remover {
+  background: #e74c3c;
+  color: #fff;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+}
+
+.mensagem {
+  min-height: 1.4em;
+  font-weight: 600;
+}
+
+.mensagem.erro {
+  color: #c0392b;
+}
+
+.mensagem.sucesso {
+  color: #27ae60;
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.tabela th,
+.tabela td {
+  padding: 8px;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+  vertical-align: top;
+}
+
+.tabela th {
+  background: #f3ded7;
+}
+
+.tabela .vazio td {
+  text-align: center;
+  color: #888;
+  font-style: italic;
+}
+
+.tabela ul {
+  list-style: none;
+}
+
+.tabela-rolagem {
+  overflow-x: auto;
+  margin-bottom: 16px;
+}
+
+.resumo {
+  background: #fdf6ec;
+  border-left: 3px solid #e2c06b;
+  border-radius: 8px;
+  padding: 12px;
+  margin: 12px 0;
+}
+
+.resumo .total {
+  font-size: 1.25rem;
+  color: #c0392b;
+}
+
+.acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.indicadores {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.indicador {
+  background: #fbe9e7;
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.indicador span {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.indicador strong {
+  font-size: 1.3rem;
+  color: #c0392b;
+}
+
+@media (max-width: 860px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+
+  .linha {
+    flex-wrap: wrap;
+  }
+}
